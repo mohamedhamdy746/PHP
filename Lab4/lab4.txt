@@ -1,0 +1,6 @@
+1- Store the data submitted in this form in the database using mysqli or PDO
+2- when you submit the data, you will be redirected to a new page that display all users 
+3- Implement the Show , edit, delete operation for each row
+4- Create a login page with email and password
+5- Once the user logged in, start a session and display a welcome message to him.
+6- Prevent not logged in users show data of users 

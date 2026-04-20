@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add New User</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-a: #eef3ff;
+        --bg-b: #f8fbff;
+        --card: #ffffff;
+        --text: #16233b;
+        --muted: #6f7d95;
+        --line: #d8e1f2;
+        --input-bg: #f4f7fc;
+        --primary: #3463ff;
+        --primary-dark: #2048d9;
+        --shadow: 0 20px 50px rgba(30, 60, 128, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 10% 10%, #dce8ff 0, transparent 45%),
+          radial-gradient(circle at 90% 85%, #d4f2ff 0, transparent 40%),
+          linear-gradient(135deg, var(--bg-a), var(--bg-b));
+        padding: 36px 16px;
+      }
+
+      .wrapper {
+        width: min(980px, 100%);
+        margin: 0 auto;
+      }
+
+      .title {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 8px 0 20px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .form-card {
+        background: var(--card);
+        border: 1px solid rgba(24, 51, 116, 0.09);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: clamp(18px, 2.8vw, 30px);
+        animation: rise 0.5s ease;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: block;
+        font-size: 0.82rem;
+        color: #4f5f7a;
+        margin-bottom: 7px;
+        font-weight: 700;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: var(--input-bg);
+        border-radius: 9px;
+        padding: 11px 12px;
+        color: var(--text);
+        font: inherit;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 88px;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #9bb3ff;
+        box-shadow: 0 0 0 3px rgba(52, 99, 255, 0.14);
+      }
+
+      .choice-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        border: 1px solid var(--line);
+        background: var(--input-bg);
+        border-radius: 9px;
+        padding: 11px 12px;
+      }
+
+      .choice-row label {
+        margin: 0;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #50607a;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+      }
+
+      .choice-row input[type="radio"],
+      .choice-row input[type="checkbox"] {
+        width: 14px;
+        height: 14px;
+        margin: 0;
+        accent-color: var(--primary);
+      }
+
+      .captcha-box {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 10px;
+      }
+
+      .captcha-value {
+        border: 1px dashed #9aaedf;
+        border-radius: 9px;
+        background: #edf2ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: 0.3em;
+        color: #3f549a;
+        font-size: 1rem;
+        user-select: none;
+        min-height: 44px;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .btn {
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          filter 0.15s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(0.99);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn-reset {
+        background: #f1f4fb;
+        border-color: #d6deef;
+        color: #3f506d;
+      }
+
+      .btn-submit {
+        background: var(--primary);
+        color: #ffffff;
+        min-width: 130px;
+      }
+
+      .btn-submit:hover {
+        background: var(--primary-dark);
+      }
+
+      @media (max-width: 740px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .captcha-box {
+          grid-template-columns: 1fr;
+        }
+
+        .actions {
+          justify-content: stretch;
+        }
+
+        .actions .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrapper">
+      <h1 class="title">Add New User</h1>
+      <p class="subtitle">
+        Fill out the information below to create a new workspace account.
+      </p>
+
+      <form
+        class="form-card"
+        action="lab2.php"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <div class="grid">
+          <div>
+            <label for="first_name">First Name</label>
+            <input id="first_name" name="first_name" type="text" required />
+          </div>
+          <div>
+            <label for="last_name">Last Name</label>
+            <input id="last_name" name="last_name" type="text" required />
+          </div>
+          <div>
+            <!-- <label for="department">Department</label> -->
+            <input
+              type="hidden"
+              id="department"
+              name="department"
+              value="Open Source"
+            />
+          </div>
+          <div>
+            <label for="country">Country</label>
+            <select id="country" name="country" required>
+              <option value="" selected disabled>Select a country</option>
+              <option value="Egypt">Egypt</option>
+              <option value="Saudi Arabia">10th Of Ramadan</option>
+              <option value="United Arab Emirates">Belbies</option>
+              <option value="Germany">Qatar</option>
+              <option value="United States">Afghanstan</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" required></textarea>
+          </div>
+
+          <div class="full">
+            <label>Gender</label>
+            <div class="choice-row">
+              <label>
+                <input type="radio" name="gender" value="Male" required />Male
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="gender"
+                  value="Female"
+                  required
+                />Female
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="username">Username (Email)</label>
+            <input id="username" name="username" type="email" required />
+          </div>
+
+          <div>
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="********"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <div class="full">
+            <label>Professional Skills</label>
+            <div class="choice-row">
+              <label>
+                <input type="checkbox" name="skills[]" value="HTML" />HTML
+              </label>
+              <label>
+                <input type="checkbox" name="skills[]" value="CSS" />CSS
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  name="skills[]"
+                  value="JavaScript"
+                />JavaScript
+              </label>
+              <label>
+                <input type="checkbox" name="skills[]" value="PHP" />PHP
+              </label>
+              <label>
+                <input type="checkbox" name="skills[]" value="MySQL" />MySQL
+              </label>
+              <label>
+                <input type="checkbox" name="skills[]" value="Python" />Python
+              </label>
+            </div>
+          </div>
+
+          <div class="full">
+            <label>Verification</label>
+            <div class="captcha-box">
+              <div class="captcha-value" id="captchaDisplay"></div>
+              <input
+                type="text"
+                name="captcha"
+                id="captcha"
+                placeholder="Enter captcha"
+                required
+              />
+            </div>
+            <input type="hidden" name="captcha_expected" id="captchaExpected" />
+          </div>
+
+          <div class="full">
+            <label for="profile_image">Profile Image</label>
+            <input
+              id="profile_image"
+              name="profile_image"
+              type="file"
+              accept="image/*"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="reset" class="btn btn-reset">Cancel</button>
+          <button type="submit" class="btn btn-submit">Add User</button>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      (function () {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let token = "";
+        for (let i = 0; i < 5; i += 1) {
+          token += chars[Math.floor(Math.random() * chars.length)];
+        }
+        document.getElementById("captchaDisplay").textContent = token;
+        document.getElementById("captchaExpected").value = token;
+      })();
+    </script>
+  </body>
+</html>
